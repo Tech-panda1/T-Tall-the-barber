@@ -30,12 +30,11 @@ body {
 }
 
 .whole-nav {
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 20;
-    background: #000; /* ensure header area is black */
     border-radius: 15px;
 }
 
@@ -123,6 +122,21 @@ body {
   background: linear-gradient(270deg, rgba(221, 221, 221, 0.681) 0%, rgba(206, 206, 206, 0.873) 60%);
   color: rgb(0, 0, 0);
 }
+
+.book-menu {
+  align-self: flex-start;
+}
+
+/* Ensure the "Book Now" button sits on the left inside the nav */
+.logo-container {
+  justify-content: space-between;
+}
+
+.logo-container > div {
+  margin-left: 0;
+  margin-right: auto;
+}
+
 
 /* long line infinite */
 .card-end {
