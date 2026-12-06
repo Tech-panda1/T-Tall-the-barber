@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | T-tall Haircuts</title>
+    <link rel="icon" type="image/png" href="Assets/img/Fttall.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+    <link rel="stylesheet" href="style_original.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- app install (PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="T-tall">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="Assets/img/apple-touch-icon.png">
+</head>
+<body class="cu-page">
+
+<!--nav bar-->
+<div class="cu-nav">
+    <a href="index.html" class="cu-logo-link">
+        <img src="Assets/img/wttall.png" alt="T-tall" class="cu-logo">
+    </a>
+
+    <nav class="border-about">
+        <ul>
+            <a href="about.html"><b>Store</b></a>
+            <a href="services.html"><b>#TtallGiveBack</b></a>
+            <a href="contact.html"><b>Become a Barber</b></a>
+            <a href="Enquiry.html"><b>Gallery</b></a>
+            <a href="contact-us.html"><b>Contact</b></a>
+        </ul>
+    </nav>
+</div>
+
+<main class="cu-wrap">
+
+    <h1 class="cu-title">Contact Us</h1>
+    <p class="cu-sub">Got a question about a cut, a booking or anything else? Call us, or fill in the form and it will open WhatsApp with your message ready to send.</p>
+
+    <div class="cu-grid">
+
+        <!-- CONTACT DETAILS -->
+        <div class="cu-info">
+
+            <a class="cu-card" href="tel:+27796316135">
+                <span class="cu-icon"><i class="fa-solid fa-phone"></i></span>
+                <span>
+                    <span class="cu-label">Call a barber</span>
+                    <span class="cu-value">+27 79 631 6135</span>
+                </span>
+            </a>
+
+            <a class="cu-card" href="https://wa.me/27796316135" target="_blank" rel="noopener">
+                <span class="cu-icon"><i class="fa-brands fa-whatsapp"></i></span>
+                <span>
+                    <span class="cu-label">WhatsApp</span>
+                    <span class="cu-value">+27 79 631 6135</span>
+                </span>
+            </a>
+
+            <a class="cu-card" href="booking.html">
+                <span class="cu-icon"><i class="fa-solid fa-calendar-check"></i></span>
+                <span>
+                    <span class="cu-label">Book online</span>
+                    <span class="cu-value">Reserve your cut (R200 booking fee)</span>
+                </span>
+            </a>
+
+            <a class="cu-card" href="mailto:ttallhaircutrsa81@gmail.com">
+                <span class="cu-icon"><i class="fa-solid fa-envelope"></i></span>
+                <span>
+                    <span class="cu-label">Email</span>
+                    <span class="cu-value">Ttallhaircutrsa81@gmail.com</span>
+                </span>
+            </a>
+
+            <div class="cu-card">
+                <span class="cu-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <span>
+                    <span class="cu-label">Head office</span>
+                    <span class="cu-value">Zone F, Lebowakgomo, 0737, Limpopo, South Africa</span>
+                </span>
+            </div>
+
+            <div class="cu-card cu-card-stores">
+                <span class="cu-label">Our stores</span>
+                <div class="cu-badges">
+                    <span class="badge2-about">Lebowakgomo</span>
+                    <span class="badge2-about">Turfloop</span>
+                    <span class="badge2-about">Burgersfort</span>
+                    <span class="badge2-about">Mokopane</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENQUIRY FORM (sends to WhatsApp) -->
+        <div class="form-container-equiry">
+            <div>
+                <p class="cu-form-title">Send an enquiry</p>
+                <p class="cu-form-note">Your message opens in WhatsApp. You just press send.</p>
+            </div>
+
+            <form class="form-equiry" id="whatsappForm">
+                <div class="form-group-equiry">
+                    <label for="enqName">YOUR NAME</label>
+                    <input type="text" id="enqName" name="name" placeholder="Enter your name" autocomplete="name" required>
+                </div>
+
+                <div class="form-group-equiry">
+                    <label for="enqAbout">WHAT ARE YOU ASKING ABOUT?</label>
+                    <textarea id="enqAbout" name="about" placeholder="e.g. booking a fade, prices, store locations..." required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit-btn-equiry">
+                    <i class="fa-brands fa-whatsapp"></i> Send on WhatsApp
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+         MAP  (find your nearest barbershop)
+         Edit the stores (name, address, pin position) in the
+         STORES list inside the script at the bottom of this page.
+         ============================================================ -->
+    <section class="cu-map-section" id="map">
+        <h2 class="cu-map-title">Find your nearest barbershop</h2>
+        <p class="cu-sub">Tap a pin to see the store, get directions or book.</p>
+
+        <div class="cu-map-grid">
+            <div id="storeMap"></div>
+            <div class="cu-store-list" id="storeList"></div>
+        </div>
+    </section>
+    <!-- END MAP -->
+</main>
+
+<div class="cu-footer">
+    <p class="footerb-bottom-about">©2026 Studio. Ttall Haircuts. All Rights Reserved. Built By Panda.M</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+/* ============================================================
+   MAP SETTINGS - edit your stores here
+   lat / lng = where the pin sits (right-click the spot in Google Maps
+   and click the numbers to copy them).
+   address   = shown to customers and used for the Directions button.
+   ============================================================ */
+(function () {
+    var STORES = [
+        {
+            name: 'Lebowakgomo',
+            address: '24 BA, Dihlabakela St, Lebowakgomo, 0737, South Africa',
+            lat: -24.305, lng: 29.565
+        },
+        {
+            name: 'Turfloop',
+            address: 'University Rd, Mankweng-A, Turfloop, 0727, South Africa',
+            lat: -23.886, lng: 29.738
+        },
+        {
+            name: 'Burgersfort',
+            address: 'Ga-Mathipa, R37 road, Next to Driekop Usave, 1150, South Africa',
+            lat: -24.667, lng: 30.317
+        },
+        {
+            name: 'Mokopane',
+            address: 'Mokopane, Limpopo, South Africa',
+            lat: -24.183, lng: 29.017
+        }
+    ];
+    /* ============================================================ */
+
+    var mapEl = document.getElementById('storeMap');
+    var listEl = document.getElementById('storeList');
+    if (!mapEl || !listEl) return;
+
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function directionsUrl(s) {
+        return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.name + ' T-tall Haircuts, ' + s.address);
+    }
+
+    function bookUrl(s) {
+        return 'booking.html?store=' + encodeURIComponent(s.name);
+    }
+
+    function link(text, href, external) {
+        var a = el('a', 'cu-chip', text);
+        a.href = href;
+        if (external) { a.target = '_blank'; a.rel = 'noopener'; }
+        return a;
+    }
+
+    /* store list (works even if the map cannot load) */
+    var cards = [];
+    STORES.forEach(function (s) {
+        var card = el('div', 'cu-store');
+        card.appendChild(el('div', 'cu-store-name', s.name));
+        card.appendChild(el('div', 'cu-store-addr', s.address));
+        var actions = el('div', 'cu-store-actions');
+        card.appendChild(actions);
+        listEl.appendChild(card);
+        cards.push({ store: s, actions: actions });
+    });
+
+    if (typeof L === 'undefined') {
+        mapEl.appendChild(el('p', 'cu-map-fallback', 'The map could not load. Please use the store list to get directions.'));
+        cards.forEach(function (c) {
+            c.actions.appendChild(link('Directions', directionsUrl(c.store), true));
+            c.actions.appendChild(link('Book here', bookUrl(c.store), false));
+        });
+        return;
+    }
+
+    /* OpenStreetMap blocks map pictures when the page is opened straight from a folder (file://).
+       It works once the site is on a real web address or a local server. */
+    if (window.location.protocol === 'file:') {
+        var note = el('p', 'cu-map-note', 'Preview note: the map background only shows once this page is on a website (or a local server), not when opened straight from a folder.');
+        mapEl.parentNode.parentNode.insertBefore(note, mapEl.parentNode);
+    }
+
+    var map = L.map(mapEl, {
+        scrollWheelZoom: false,        /* so the page still scrolls normally */
+        dragging: !L.Browser.mobile    /* one-finger scroll on phones; pinch to zoom */
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        referrerPolicy: 'origin',   /* OpenStreetMap needs to know which website is asking */
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var pinIcon = L.divIcon({
+        className: 'cu-pin',
+        html: '<span><i class="fa-solid fa-scissors"></i></span>',
+        iconSize: [40, 48],
+        iconAnchor: [20, 48],
+        popupAnchor: [0, -46]
+    });
+
+    var bounds = [];
+    cards.forEach(function (c) {
+        var s = c.store;
+        var pos = [s.lat, s.lng];
+        bounds.push(pos);
+
+        var pop = el('div', 'cu-popup');
+        pop.appendChild(el('div', 'cu-popup-name', s.name));
+        pop.appendChild(el('div', 'cu-popup-addr', s.address));
+        var row = el('div', 'cu-store-actions');
+        row.appendChild(link('Directions', directionsUrl(s), true));
+        row.appendChild(link('Book here', bookUrl(s), false));
+        pop.appendChild(row);
+
+        var marker = L.marker(pos, { icon: pinIcon, title: s.name, alt: s.name + ' barbershop' }).addTo(map);
+        marker.bindPopup(pop);
+
+        /* buttons in the list */
+        var show = el('button', 'cu-chip', 'View on map');
+        show.type = 'button';
+        show.addEventListener('click', function () {
+            mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            map.flyTo(pos, 12, { duration: 1 });
+            marker.openPopup();
+        });
+        c.actions.appendChild(show);
+        c.actions.appendChild(link('Directions', directionsUrl(s), true));
+        c.actions.appendChild(link('Book here', bookUrl(s), false));
+    });
+
+    map.fitBounds(bounds, { padding: [50, 50], maxZoom: 11 });
+})();
+</script>
+
+<script>
+/* WHATSAPP SETTINGS - change the number here (country code, no + or spaces) */
+(function () {
+    var WHATSAPP_NUMBER = '27796316135';
+
+    var form = document.getElementById('whatsappForm');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = document.getElementById('enqName').value.trim();
+        var about = document.getElementById('enqAbout').value.trim();
+        if (!name || !about) return;
+
+        /* the message that is sent - edit the wording here */
+        var message = 'HELLO! T-tall haircuts my name is ' + name + ' im asking about ' + about;
+
+        var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+
+        var win = window.open(url, '_blank');
+        if (win) {
+            win.opener = null;
+        } else {
+            window.location.href = url;   /* popup blocked: open in this tab instead */
+        }
+    });
+})();
+</script>
+
+<script src="pwa.js"></script>
+
+</body>
+</html>

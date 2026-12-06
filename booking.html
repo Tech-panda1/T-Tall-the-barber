@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Now | T-tall Haircuts</title>
+    <link rel="icon" type="image/png" href="Assets/img/Fttall.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style_original.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- app install (PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="T-tall">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="Assets/img/apple-touch-icon.png">
+</head>
+<body class="cu-page">
+
+<!--nav bar-->
+<div class="cu-nav">
+    <a href="index.html" class="cu-logo-link">
+        <img src="Assets/img/wttall.png" alt="T-tall" class="cu-logo">
+    </a>
+
+    <nav class="border-about">
+        <ul>
+            <a href="about.html"><b>Store</b></a>
+            <a href="services.html"><b>#TtallGiveBack</b></a>
+            <a href="contact.html"><b>Become a Barber</b></a>
+            <a href="Enquiry.html"><b>Gallery</b></a>
+            <a href="contact-us.html"><b>Contact</b></a>
+        </ul>
+    </nav>
+</div>
+
+<main class="cu-wrap">
+
+    <h1 class="cu-title">Book Your Cut</h1>
+    <p class="cu-sub">Choose your store, style, date and time. A booking fee of R200 secures your spot.</p>
+
+    <div class="cu-grid">
+
+        <!-- LEFT: fee + how it works -->
+        <div class="cu-info">
+
+            <div class="cu-card">
+                <span class="cu-icon"><i class="fa-solid fa-receipt"></i></span>
+                <span>
+                    <span class="cu-label">Booking fee</span>
+                    <span class="cu-value bk-fee">R200</span>
+                </span>
+            </div>
+
+            <div class="cu-card cu-card-stores">
+                <span class="cu-label">How booking works</span>
+                <ol class="bk-steps">
+                    <li>Fill in your booking details.</li>
+                    <li>Pay the R200 booking fee.</li>
+                    <li>Send your booking on WhatsApp so we can confirm it.</li>
+                </ol>
+            </div>
+
+            <a class="cu-card" href="tel:+27796316135">
+                <span class="cu-icon"><i class="fa-solid fa-phone"></i></span>
+                <span>
+                    <span class="cu-label">Need help? Call a barber</span>
+                    <span class="cu-value">+27 79 631 6135</span>
+                </span>
+            </a>
+        </div>
+
+        <!-- RIGHT: booking form + payment step -->
+        <div class="form-container-equiry" id="bkContainer">
+
+            <!-- STEP 1: booking details -->
+            <div id="bkFormWrap">
+                <p class="cu-form-title">Your booking</p>
+                <p class="cu-form-note">Step 1 of 2: tell us what you want.</p>
+
+                <form class="form-equiry" id="bookingForm" style="margin-top:20px;">
+                    <div class="bk-row">
+                        <div class="form-group-equiry">
+                            <label for="bkName">YOUR NAME</label>
+                            <input type="text" id="bkName" placeholder="Enter your name" autocomplete="name" required>
+                        </div>
+                        <div class="form-group-equiry">
+                            <label for="bkPhone">YOUR PHONE NUMBER</label>
+                            <input type="tel" id="bkPhone" placeholder="e.g. 079 123 4567" autocomplete="tel" required>
+                        </div>
+                    </div>
+
+                    <div class="bk-row">
+                        <div class="form-group-equiry">
+                            <label for="bkStore">STORE</label>
+                            <select id="bkStore" required>
+                                <option value="" disabled selected>Choose a store</option>
+                                <option value="Lebowakgomo">Lebowakgomo</option>
+                                <option value="Turfloop">Turfloop</option>
+                                <option value="Burgersfort">Burgersfort</option>
+                                <option value="Mokopane">Mokopane</option>
+                            </select>
+                        </div>
+                        <div class="form-group-equiry">
+                            <label for="bkService">STYLE / SERVICE</label>
+                            <select id="bkService" required>
+                                <option value="" disabled selected>Choose a service</option>
+                                <option value="Cut &amp; Dye">Cut &amp; Dye - R250</option>
+                                <option value="Fade (fibre included)">Fade (fibre included) - R150</option>
+                                <option value="Brush">Brush - R80</option>
+                                <option value="Chiskop">Chiskop - R60</option>
+                                <option value="Colour Only">Colour Only - R100</option>
+                                <option value="Bleash Only">Bleash Only - R150</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bk-row">
+                        <div class="form-group-equiry">
+                            <label for="bkDate">DATE</label>
+                            <input type="date" id="bkDate" required>
+                        </div>
+                        <div class="form-group-equiry">
+                            <label for="bkTime">TIME</label>
+                            <input type="time" id="bkTime" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="form-submit-btn-equiry">
+                        <i class="fa-solid fa-arrow-right"></i> Continue to R200 booking fee
+                    </button>
+                </form>
+            </div>
+
+            <!-- STEP 2: pay the booking fee, then send on WhatsApp -->
+            <div id="bkPayWrap" style="display:none;">
+                <p class="cu-form-title">Pay your booking fee</p>
+                <p class="cu-form-note">Step 2 of 2: your spot is confirmed once the R200 is received.</p>
+
+                <dl class="bk-summary" id="bkSummary"></dl>
+
+                <div id="bkPayment" class="bk-payment"></div>
+
+                <div class="bk-actions">
+                    <a class="form-submit-btn-equiry bk-btn-primary" id="bkWhatsapp" href="#" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-whatsapp"></i> <span id="bkWhatsappText">Send booking on WhatsApp</span>
+                    </a>
+                    <button type="button" class="bk-back" id="bkBack">Change details</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<div class="cu-footer">
+    <p class="footerb-bottom-about">©2026 Studio. Ttall Haircuts. All Rights Reserved. Built By Panda.M</p>
+</div>
+
+<script>
+/* ============================================================
+   BOOKING SETTINGS - edit these
+   ============================================================ */
+(function () {
+    var BOOKING_FEE = 200;              // booking fee in rand
+    var WHATSAPP_NUMBER = '27796316135'; // country code, no + or spaces
+
+    /* HOW CUSTOMERS PAY THE FEE - set ONE of these two:
+       1) PAYMENT_LINK: paste a payment link from PayFast / Yoco / Ozow / SnapScan etc.
+       2) EFT: fill in your bank details (the block shows once accountNumber is filled in) */
+    var PAYMENT_LINK = '';
+    var EFT = {
+        bank: '',
+        accountName: '',
+        accountNumber: '',
+        branchCode: ''
+    };
+    /* ============================================================ */
+
+    var paymentReady = !!(PAYMENT_LINK || EFT.accountNumber);
+
+    var els = {
+        form: document.getElementById('bookingForm'),
+        formWrap: document.getElementById('bkFormWrap'),
+        payWrap: document.getElementById('bkPayWrap'),
+        container: document.getElementById('bkContainer'),
+        summary: document.getElementById('bkSummary'),
+        payment: document.getElementById('bkPayment'),
+        whatsapp: document.getElementById('bkWhatsapp'),
+        whatsappText: document.getElementById('bkWhatsappText'),
+        back: document.getElementById('bkBack'),
+        name: document.getElementById('bkName'),
+        phone: document.getElementById('bkPhone'),
+        store: document.getElementById('bkStore'),
+        service: document.getElementById('bkService'),
+        date: document.getElementById('bkDate'),
+        time: document.getElementById('bkTime')
+    };
+
+    /* one booking reference per visit */
+    var ref = 'TT-' + (Math.random().toString(36) + '000000').slice(2, 6).toUpperCase();
+
+    /* earliest bookable date = today (local time) */
+    (function setMinDate() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        els.date.min = d.getFullYear() + '-' + m + '-' + day;
+    })();
+
+    /* pre-select the service / store when arriving from a link:
+       booking.html?service=Fade%20(fibre%20included)&store=Turfloop */
+    (function preselect() {
+        function choose(select, wanted) {
+            if (!wanted) return;
+            for (var i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === wanted) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+        try {
+            var params = new URLSearchParams(window.location.search);
+            choose(els.service, params.get('service'));
+            choose(els.store, params.get('store'));
+        } catch (e) {}
+    })();
+
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function addRow(dl, label, value) {
+        dl.appendChild(el('dt', '', label));
+        dl.appendChild(el('dd', '', value));
+    }
+
+    function prettyDate(value) {
+        var p = value.split('-');
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        return d.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function showStep2(b) {
+        /* summary */
+        els.summary.textContent = '';
+        addRow(els.summary, 'Booking ref', ref);
+        addRow(els.summary, 'Name', b.name);
+        addRow(els.summary, 'Phone', b.phone);
+        addRow(els.summary, 'Store', b.store);
+        addRow(els.summary, 'Service', b.service);
+        addRow(els.summary, 'Date', b.dateText);
+        addRow(els.summary, 'Time', b.time);
+        addRow(els.summary, 'Booking fee', 'R' + BOOKING_FEE);
+
+        /* payment area */
+        els.payment.textContent = '';
+        if (PAYMENT_LINK) {
+            var pay = el('a', 'form-submit-btn-equiry bk-btn-primary', '');
+            pay.href = PAYMENT_LINK;
+            pay.target = '_blank';
+            pay.rel = 'noopener';
+            var icon = el('i', 'fa-solid fa-credit-card');
+            pay.appendChild(icon);
+            pay.appendChild(document.createTextNode(' Pay R' + BOOKING_FEE + ' booking fee'));
+            els.payment.appendChild(pay);
+            els.payment.appendChild(el('p', 'cu-form-note', 'Use ' + ref + ' as your payment reference if asked.'));
+        } else if (EFT.accountNumber) {
+            els.payment.appendChild(el('p', 'bk-pay-title', 'Pay R' + BOOKING_FEE + ' by EFT'));
+            var dl = el('dl', 'bk-summary');
+            addRow(dl, 'Bank', EFT.bank);
+            addRow(dl, 'Account name', EFT.accountName);
+            addRow(dl, 'Account number', EFT.accountNumber);
+            if (EFT.branchCode) addRow(dl, 'Branch code', EFT.branchCode);
+            addRow(dl, 'Reference', ref);
+            els.payment.appendChild(dl);
+        } else {
+            els.payment.appendChild(el('p', 'cu-form-note',
+                'Send your booking on WhatsApp and we will reply with the payment details for the R' + BOOKING_FEE + ' booking fee.'));
+        }
+
+        /* WhatsApp message */
+        var message = 'HELLO! T-tall haircuts my name is ' + b.name +
+            ' I would like to book a ' + b.service + ' at ' + b.store +
+            ' on ' + b.dateText + ' at ' + b.time + '.' +
+            ' My number is ' + b.phone + '. Booking ref: ' + ref + '. ' +
+            (paymentReady
+                ? 'I have paid the R' + BOOKING_FEE + ' booking fee.'
+                : 'Please send me the payment details for the R' + BOOKING_FEE + ' booking fee.');
+
+        els.whatsapp.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+        els.whatsappText.textContent = paymentReady ? 'I have paid - send booking on WhatsApp' : 'Send booking on WhatsApp';
+
+        els.formWrap.style.display = 'none';
+        els.payWrap.style.display = 'block';
+        els.container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    els.form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var b = {
+            name: els.name.value.trim(),
+            phone: els.phone.value.trim(),
+            store: els.store.value,
+            service: els.service.value,
+            date: els.date.value,
+            time: els.time.value
+        };
+        if (!b.name || !b.phone || !b.store || !b.service || !b.date || !b.time) return;
+
+        b.dateText = prettyDate(b.date);
+        showStep2(b);
+    });
+
+    els.back.addEventListener('click', function () {
+        els.payWrap.style.display = 'none';
+        els.formWrap.style.display = 'block';
+    });
+})();
+</script>
+
+<script src="pwa.js"></script>
+
+</body>
+</html>

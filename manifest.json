@@ -1,0 +1,44 @@
+{
+  "name": "T-tall Haircuts",
+  "short_name": "T-tall",
+  "description": "Book your cut at T-tall Haircuts. Barber shops in Lebowakgomo, Turfloop, Burgersfort and Mokopane.",
+  "lang": "en-ZA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "Assets/img/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Assets/img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Assets/img/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book now",
+      "url": "./booking.html",
+      "icons": [{ "src": "Assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Contact us",
+      "url": "./contact-us.html",
+      "icons": [{ "src": "Assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
