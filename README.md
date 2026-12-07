@@ -1,4 +1,4 @@
-# T-Tall Barbershop Website (Part 2)
+# T-Tall Barbershop Website
 
 ## Student Information
 - **Student Name:** Molatelo Setsiba
