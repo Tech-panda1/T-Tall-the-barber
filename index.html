@@ -4,9 +4,13 @@
     <meta charset="UTF-8">
     <title> T-tall Haircuts | Barber Shop South Africa </title>
     <link rel="icon" type="image/png" href="Assets/img/Fttall.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="style_original.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <script>document.documentElement.classList.add('js');</script>
 
     <!-- app install (PWA) -->
     <link rel="manifest" href="manifest.json">
@@ -17,6 +21,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <link rel="apple-touch-icon" href="Assets/img/apple-touch-icon.png">
 
+<script defer src="nav.js"></script>
+<script defer src="cookie-notice.js"></script>
 <script defer src="heading-animations.js"></script>
     <script defer src="scroll-reveal.js"></script>
 </head>
@@ -25,9 +31,9 @@
 <header>
   <div class="whole-nav">
     <div class="logo-container">
-            <img src="Assets/img/wttall.png" alt="T-tall" height="20%" width="15%" class="logo">  
+            <a href="index.html" class="logo-link" aria-label="T-tall home"><img src="Assets/img/wttall.png" alt="T-tall" height="20%" width="15%" class="logo"></a>  
         
-    <nav class="border">
+    <nav class="border" id="siteNav" aria-label="Main">
         <ul>
             <a href="about.html"><b>Store</b></a>
             <a href="services.html"><b>#TtallGiveBack</b></a>
@@ -36,34 +42,54 @@
             <a href="contact-us.html"><b>Contact</b></a>
         </ul>
     </nav>
-        <div>
-        <button class="btn-button">
-           <a href="booking.html">Book Now</a>
-           <i class="fa-regular fa-calendar-check"></i>
-        </button>
+        <div class="nav-cta">
+          <a class="btn-button" href="booking.html">Book Now <i class="fa-regular fa-calendar-check" aria-hidden="true"></i></a>
         </div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+          <span></span><span></span><span></span>
+        </button>
     </div>
     </div>
 </header>
 
 <section class="hero" aria-label="Hero">
-  <video autoplay muted loop playsinline preload="auto" id="myVideo" class="hero-video">
+  <video autoplay muted loop playsinline preload="metadata" id="myVideo" class="hero-video" aria-hidden="true">
 
-              <script>
-document.addEventListener("DOMContentLoaded", () => {
-    const video = document.getElementById("myVideo");
+  <source src="Assets/img/ttallvideo.mp4" type="video/mp4">
+  </video>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var video = document.getElementById("myVideo");
+  if (!video) return;
+  video.muted = true;
+  video.playsInline = true;
 
-    video.muted = true;
-    video.playsInline = true;
+  var c = navigator.connection || {};
+  var saveData = c.saveData || /(^|-)2g$/.test(c.effectiveType || "");
+  if (saveData) { video.removeAttribute("autoplay"); video.pause(); return; }   // spare the visitor's data
 
-    video.play().catch(err => {
-        console.log("Autoplay blocked:", err);
-    });
+  function tryPlay() { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  tryPlay();
+
+  // iOS Low Power Mode / Android Data Saver can block autoplay until the first touch
+  ["touchstart", "click"].forEach(function (ev) {
+    document.addEventListener(ev, function once() {
+      if (video.paused && !video.__offscreen) tryPlay();
+      document.removeEventListener(ev, once);
+    }, { passive: true });
+  });
+
+  // pause while the hero is scrolled out of view (saves battery + CPU)
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        video.__offscreen = !en.isIntersecting;
+        if (en.isIntersecting) tryPlay(); else video.pause();
+      });
+    }, { threshold: 0.05 }).observe(video);
+  }
 });
 </script>
-
-    <source src="Assets/img/ttallvideo.mp4" type="video/mp4">
-  </video>
 
   <div class="hero-overlay">
     <div class="content">
@@ -72,58 +98,58 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
      <!-- long line infinite --> 
-<div class="slider-end" style="--width: 200px;--height: 200px;--quantity: 9;">
+<div class="slider-end" style="--quantity: 9;">
   <div class="list-end">
     <div class="item-end" style="--position: 1">
       <div class="card-end">
-        <p><img src="Assets/img/5.jpeg"></p>
+        <p><img src="Assets/img/5.jpeg" alt="" decoding="async"></p>
         <p></p>
       </div>
     </div>
     <div class="item-end" style="--position: 2">
       <div class="card-end">
-        <p><img src="Assets/img/long2.jpeg"></p>
+        <p><img src="Assets/img/long2.jpeg" alt="" decoding="async"></p>
       </div>
     </div>
     <div class="item-end" style="--position: 3">
       <div class="card-end">
-         <p><img src="Assets/img/vyno.jpeg"></p>
+         <p><img src="Assets/img/vyno.jpeg" alt="" decoding="async"></p>
       </div>
     </div>
     <div class="item-end" style="--position: 4">
       <div class="card-end" >
         
-         <p><img src="Assets/img/long5.jpeg"></p>
+         <p><img src="Assets/img/long5.jpeg" alt="" decoding="async"></p>
       </div>
     </div>
     <div class="item-end" style="--position: 5">
       <div class="card-end">
         
-         <p><img src="Assets/img/cut.jpeg"></p>
+         <p><img src="Assets/img/cut.jpeg" alt="" decoding="async"></p>
       </div>
     </div>
     <div class="item-end" style="--position: 6">
       <div class="card-end" >
         
-         <p><img src="Assets/img/long1.jpeg"></p>
+         <p><img src="Assets/img/long1.jpeg" alt="" decoding="async"></p>
       </div>
     </div>
     <div class="item-end" style="--position: 7">
       <div class="card-end">
       
-         <p><img src="Assets/img/long3.jpeg"></p>
+         <p><img src="Assets/img/long3.jpeg" alt="" decoding="async"></p>
       </div>
     </div>
     <div class="item-end" style="--position: 8">
       <div class="card-end">
       
-        <p><img src="Assets/img/long4.jpeg"></p>
+        <p><img src="Assets/img/long4.jpeg" alt="" decoding="async"></p>
       </div>
     </div>
     <div class="item-end" style="--position: 9">
       <div class="card-end" >
         
-         <p><img src="Assets/img/green.jpeg"></p>
+         <p><img src="Assets/img/green.jpeg" alt="" decoding="async"></p>
       </div>
       
     </div>
@@ -149,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <!-- LEFT IMAGE -->
   <div class="left">
-    <img src="Assets/img/black.jpeg">
+    <img src="Assets/img/black.jpeg" alt="Barber at work" loading="lazy" decoding="async">
   </div>
 
   <!-- RIGHT CONTENT -->
@@ -176,7 +202,7 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
       </div>
 
       <div class="flags">
-        <span><img src="Assets/img/sa.png" width="50px" height="50px"></span>
+        <span><img src="Assets/img/sa.png" width="50" height="50" alt="South Africa flag" loading="lazy"></span>
       </div>
     </div>
 
@@ -195,12 +221,12 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
           <span>Mokopane</span>
         </div>
 
-        <button><a href="about.html">Stores</a></button>
+        <a class="btn-link" href="about.html">Stores</a>
       </div>
 
       <!-- STORE CARD -->
       <div class="card image-card">
-        <img src="Assets/img/main.jpeg" alt="Find Store">
+        <img src="Assets/img/main.jpeg" alt="Find Store" loading="lazy" decoding="async">
 
         <div class="overlay">
           
@@ -228,9 +254,9 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
     <div class="card-menu">
 
         <div class="image-menu">
-            <img src="Assets/img/lilbro-white.png" alt="Adult Haircut">
+            <img src="Assets/img/lilbro-white.png" alt="Adult Haircut" loading="lazy" decoding="async">
             <div class="overlay-menu">
-                <button onclick="location.href='booking.html?service=Cut%20%26%20Dye'">Book Now</button>
+                <button type="button" aria-label="Book Cut & Dye" onclick="location.href='booking.html?service=Cut%20%26%20Dye'">Book Now</button>
             </div>
         </div>
 
@@ -246,9 +272,9 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
  <!--card 2-->
     <div class="card-menu">
         <div class="image-menu">
-            <img src="Assets/img/fade.jpeg" alt="Kids Haircut">
+            <img src="Assets/img/fade.jpeg" alt="Kids Haircut" loading="lazy" decoding="async">
             <div class="overlay-menu">
-                <button onclick="location.href='booking.html?service=Fade%20%28fibre%20included%29'">Book Now</button>
+                <button type="button" aria-label="Book Fade (fibre included)" onclick="location.href='booking.html?service=Fade%20%28fibre%20included%29'">Book Now</button>
             </div>
         </div>
 
@@ -265,9 +291,9 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
  <!--card 3-->
     <div class="card-menu">
         <div class="image-menu">
-            <img src="Assets/img/brush.jpeg" alt="Beard Shave">
+            <img src="Assets/img/brush.jpeg" alt="Beard Shave" loading="lazy" decoding="async">
             <div class="overlay-menu">
-                <button onclick="location.href='booking.html?service=Brush'">Book Now</button>
+                <button type="button" aria-label="Book Brush" onclick="location.href='booking.html?service=Brush'">Book Now</button>
             </div>
         </div>
 
@@ -284,9 +310,9 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
    <!--card 4-->
     <div class="card-menu">
         <div class="image-menu">
-            <img src="Assets/img/chiskop.png" alt="Beard Shave">
+            <img src="Assets/img/chiskop.png" alt="Beard Shave" loading="lazy" decoding="async">
             <div class="overlay-menu">
-                <button onclick="location.href='booking.html?service=Chiskop'">Book Now</button>
+                <button type="button" aria-label="Book Chiskop" onclick="location.href='booking.html?service=Chiskop'">Book Now</button>
             </div>
         </div>
 
@@ -303,9 +329,9 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
 <!--card 5-->
     <div class="card-menu">
         <div class="image-menu">
-            <img src="Assets/img/Blue.png" alt="Beard Shave">
+            <img src="Assets/img/Blue.png" alt="Beard Shave" loading="lazy" decoding="async">
             <div class="overlay-menu">
-                <button onclick="location.href='booking.html?service=Colour%20Only'">Book Now</button>
+                <button type="button" aria-label="Book Colour Only" onclick="location.href='booking.html?service=Colour%20Only'">Book Now</button>
             </div>
         </div>
 
@@ -322,9 +348,9 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
     <!--card 6-->
     <div class="card-menu">
         <div class="image-menu">
-            <img src="Assets/img/bleash.jpeg" alt="Beard Shave">
+            <img src="Assets/img/bleash.jpeg" alt="Beard Shave" loading="lazy" decoding="async">
             <div class="overlay-menu">
-                <button onclick="location.href='booking.html?service=Bleash%20Only'">Book Now</button>
+                <button type="button" aria-label="Book Bleash Only" onclick="location.href='booking.html?service=Bleash%20Only'">Book Now</button>
             </div>
         </div>
 
@@ -349,7 +375,7 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
 
 <section class="team">
   <div class="team-container">
-    <img src="Assets/img/team.png" alt="Team Image">
+    <img src="Assets/img/team.png" alt="Team Image" loading="lazy" decoding="async">
   </div>
 </section>
 
@@ -370,19 +396,18 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
 
   <!-- Buttons -->
   <div class="buttons">
-    <a href="#" class="btn appstore">
-      <img src="Assets/img/apple.png" width="20px" height="20px">
+    <a href="#" class="btn appstore is-soon" aria-disabled="true" tabindex="-1">
+      <img src="Assets/img/apple.png" width="20" height="20" alt="">
        Download on the<strong>App Store</strong>
     </a>
 
-    <a href="#" class="btn playstore">
-      <img src="Assets/img/play.png" width="20px" height="20px">
+    <a href="#" class="btn playstore is-soon" aria-disabled="true" tabindex="-1">
+      <img src="Assets/img/play.png" width="20" height="20" alt="">
        Get it on <strong>Google Play</strong>
     </a>
   </div>
 
 </section>
-</main>
  </div>
 
 
@@ -399,7 +424,7 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
     <div class="review-card">
       <div class="review-header">
         <div class="avatar">
-          <img src="Assets/img/sugar.jpeg" alt="">
+          <img src="Assets/img/sugar.jpeg" alt="" loading="lazy" decoding="async">
         </div>
         <div>
           <div class="name">Sugar_Sugar015</div>
@@ -415,7 +440,7 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
     <div class="review-card">
       <div class="review-header">
         <div class="avatar">
-          <img src="Assets/img/montyy.jpeg" alt="">
+          <img src="Assets/img/montyy.jpeg" alt="" loading="lazy" decoding="async">
         </div>
         <div>
           <div class="name">Montyy_dessa</div>
@@ -431,7 +456,7 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
     <div class="review-card">
       <div class="review-header">
         <div class="avatar">
-          <img src="Assets/img/TTR.jpeg" alt="">
+          <img src="Assets/img/TTR.jpeg" alt="" loading="lazy" decoding="async">
         </div>
         <div>
           <div class="name">TTR</div>
@@ -458,7 +483,7 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
 
     <!-- LEFT SIDE -->
     <div class="footerT-left">
-      <img src="Assets/img/ttall.png" alt="Barber Image">
+      <img src="Assets/img/ttall.png" alt="Barber Image" loading="lazy" decoding="async">
 
       <p class="sectionT-title">• Always Connected</p>
 
@@ -475,7 +500,7 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
 
     <!-- RIGHT SIDE -->
       <div class="card-tumi">
-  <img src="Assets/img/TUMI.png" alt="Barber">
+  <img src="Assets/img/TUMI.png" alt="Barber" loading="lazy" decoding="async">
   <div class="content-tumi">
     <div class="title-tumi"> Romeo </div>
     <div class="subtitle-tumi">
@@ -488,6 +513,7 @@ Where style meets precision. Welcome to the real world. Welcome to T-Tall Haircu
   <!-- BOTTOM -->
   <div class="footerT-bottom">
     <p>©2026 Studio. Ttall Haircuts. All Rights Reserved. Built By Panda.M</p>
+    <p class="legal-links"><a href="terms.html">Terms &amp; Conditions</a> <span aria-hidden="true">|</span> <a href="privacy.html">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="cookies.html">Cookies Policy</a></p>
   </div>
 </footer>
 

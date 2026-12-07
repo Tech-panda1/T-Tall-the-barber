@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
     <link rel="stylesheet" href="style_original.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <script>document.documentElement.classList.add('js');</script>
+    <script defer src="nav.js"></script>
+    <script defer src="cookie-notice.js"></script>
 
     <!-- app install (PWA) -->
     <link rel="manifest" href="manifest.json">
@@ -116,9 +120,10 @@
                     <textarea id="enqAbout" name="about" placeholder="e.g. booking a fade, prices, store locations..." required></textarea>
                 </div>
 
-                <button type="submit" class="form-submit-btn-equiry">
-                    <i class="fa-brands fa-whatsapp"></i> Send on WhatsApp
+                <button type="submit" class="form-submit-btn-equiry" id="sendBtn">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Send on WhatsApp</span>
                 </button>
+                <p class="cu-form-status" id="formStatus" role="status" aria-live="polite"></p>
             </form>
         </div>
 
@@ -143,6 +148,7 @@
 
 <div class="cu-footer">
     <p class="footerb-bottom-about">©2026 Studio. Ttall Haircuts. All Rights Reserved. Built By Panda.M</p>
+    <p class="cu-legal"><a href="terms.html">Terms &amp; Conditions</a> <span aria-hidden="true">|</span> <a href="privacy.html">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="cookies.html">Cookies Policy</a></p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -305,12 +311,24 @@
 
         var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
 
+        var btn = document.getElementById('sendBtn');
+        var status = document.getElementById('formStatus');
+        var label = btn ? btn.querySelector('span') : null;
+        if (btn) btn.disabled = true;
+        if (label) label.textContent = 'Opening WhatsApp...';
+
         var win = window.open(url, '_blank');
         if (win) {
             win.opener = null;
+            if (status) status.textContent = 'WhatsApp is opening in a new tab. Press send there to finish.';
         } else {
             window.location.href = url;   /* popup blocked: open in this tab instead */
         }
+
+        setTimeout(function () {          /* make the button usable again */
+            if (btn) btn.disabled = false;
+            if (label) label.textContent = 'Send on WhatsApp';
+        }, 3000);
     });
 })();
 </script>
